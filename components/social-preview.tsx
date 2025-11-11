@@ -5,7 +5,7 @@ interface SocialPreviewProps {
   description: string
   image?: string
   url: string
-  platform: "facebook" | "twitter" | "linkedin" | "whatsapp" | "discord"
+  platform: "facebook" | "twitter" | "linkedin" | "whatsapp" | "slack"
 }
 
 export function SocialPreview({ title, description, image, url, platform }: SocialPreviewProps) {
@@ -22,65 +22,66 @@ export function SocialPreview({ title, description, image, url, platform }: Soci
 
   const previewConfigs = {
     facebook: {
-      className: "bg-card border border-border rounded-lg overflow-hidden shadow-md",
+      className: "bg-white border border-border rounded overflow-hidden shadow-sm w-[500px]",
       content: (
-        <div className="flex">
-          {image && <img src={image || "/placeholder.svg"} alt="" className="w-32 h-32 object-cover" />}
-          <div className="flex-1 p-4">
-            <p className="text-xs text-foreground/60 uppercase tracking-wide mb-1">{domain}</p>
-            <h3 className="font-bold text-foreground mb-1 line-clamp-2">{title}</h3>
-            <p className="text-sm text-foreground/70 line-clamp-2">{description}</p>
+        <div>
+          {image && <img src={image} alt="" className="w-full h-52 object-cover" />}
+          <div className="p-3">
+            <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1">{domain}</p>
+            <h3 className="text-[15px] font-semibold leading-snug mb-1 text-black">{title}</h3>
+            <p className="text-[13px] text-muted-foreground leading-snug">{description}</p>
+          </div>
+        </div>
+      ),
+    },
+    linkedin: {
+      className: "bg-white border border-border rounded overflow-hidden shadow-sm w-[480px]",
+      content: (
+        <div>
+          {image && <img src={image} alt="" className="w-full h-48 object-cover" />}
+          <div className="p-3">
+            <h3 className="text-[14px] font-semibold leading-tight text-black">{title}</h3>
+            <p className="text-[12px] text-muted-foreground mt-1">{description}</p>
+            <p className="text-[11px] text-muted-foreground mt-2">{domain}</p>
+          </div>
+        </div>
+      ),
+    },
+    slack: {
+      className: "bg-white text-white border border-border rounded overflow-hidden shadow-sm w-[480px]",
+      content: (
+        <div className="flex flex-col">
+          <div className="p-3">
+            <p className="text-[12px] text-[#3c9cdf] font-semibold">{title}</p>
+            <p className="text-[12px] text-gray-700 mt-1">{description}</p>
+          </div>
+          {image && <img src={image} alt="" className="w-full h-52 object-cover" />}
+        </div>
+      ),
+    },
+    whatsapp: {
+      className: "bg-[#075E54] text-white border border-border rounded overflow-hidden shadow-sm w-[480px]",
+      content: (
+        <div className="flex flex-col">
+          {image && <img src={image} alt="" className="w-full h-44 object-cover" />}
+          <div className="p-3">
+            <h3 className="text-[14px] font-semibold leading-snug">{title}</h3>
+            <p className="text-[12px] text-gray-300 mt-1 line-clamp-2">{description}</p>
+            <p className="text-[11px] text-gray-400 mt-2">{domain}</p>
           </div>
         </div>
       ),
     },
     twitter: {
-      className: "bg-card border border-border rounded-xl overflow-hidden shadow-md",
-      content: (
-        <div className="p-3">
-          {image && (
-            <img src={image || "/placeholder.svg"} alt="" className="w-full h-40 object-cover rounded-lg mb-3" />
-          )}
-          <h3 className="font-bold text-foreground">{title}</h3>
-          <p className="text-sm text-foreground/70 line-clamp-3 mt-1">{description}</p>
-          <p className="text-xs text-foreground/50 mt-2">{domain}</p>
-        </div>
-      ),
-    },
-    linkedin: {
-      className: "bg-card border border-border rounded-lg overflow-hidden shadow-md",
-      content: (
-        <div className="flex flex-col">
-          {image && <img src={image || "/placeholder.svg"} alt="" className="w-full h-40 object-cover" />}
-          <div className="p-3">
-            <h3 className="font-bold text-foreground text-sm">{title}</h3>
-            <p className="text-xs text-foreground/70 line-clamp-2 mt-1">{description}</p>
-            <p className="text-xs text-foreground/50 mt-2">{domain}</p>
-          </div>
-        </div>
-      ),
-    },
-    whatsapp: {
-      className: "bg-card border border-border rounded-lg overflow-hidden shadow-md max-w-xs",
+      className: "bg-[#f0f0f0] border border-border rounded overflow-hidden shadow-sm w-[360px]",
       content: (
         <div className="p-2 flex gap-2">
-          {image && <img src={image || "/placeholder.svg"} alt="" className="w-16 h-16 object-cover rounded" />}
+          {image && <img src={image} alt="" className="w-16 h-16 object-cover rounded" />}
           <div className="flex-1">
-            <h3 className="font-semibold text-foreground text-xs">{title}</h3>
-            <p className="text-xs text-foreground/70 line-clamp-2">{description}</p>
-            <p className="text-xs text-foreground/50 mt-1">{domain}</p>
+            <h3 className="text-[12px] font-semibold leading-snug text-black">{title}</h3>
+            <p className="text-[11px] text-gray-600 line-clamp-2">{description}</p>
+            <p className="text-[10px] text-gray-500 mt-1">{domain}</p>
           </div>
-        </div>
-      ),
-    },
-    discord: {
-      className: "bg-card border border-border rounded-lg overflow-hidden shadow-md max-w-md",
-      content: (
-        <div className="p-3 bg-accent/10 border-l-4 border-primary">
-          {image && <img src={image || "/placeholder.svg"} alt="" className="w-full h-40 object-cover rounded mb-2" />}
-          <h3 className="font-bold text-foreground text-sm">{title}</h3>
-          <p className="text-xs text-foreground/70 mt-1">{description}</p>
-          <p className="text-xs text-foreground/50 mt-2">{domain}</p>
         </div>
       ),
     },

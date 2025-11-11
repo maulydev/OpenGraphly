@@ -6,7 +6,6 @@ import { SocialPreview } from "@/components/social-preview";
 import { URLInputForm } from "@/components/url-input-form";
 import { SkeletonLoader } from "@/components/skeleton-loader";
 import { ChevronDown, Code2 } from "lucide-react";
-import { HeroSection } from "@/components/hero-section";
 import { PreviewHero } from "@/components/preview-hero";
 
 interface OGData {
@@ -111,7 +110,7 @@ function PreviewContent() {
           {loading ? (
             <SkeletonLoader />
           ) : data?.error ? (
-            <div className="bg-destructive/10 border border-destructive/50 rounded-lg p-6 text-center">
+            <div className="max-w-5xl mx-auto bg-destructive/10 border border-destructive/50 rounded-lg p-6 text-center">
               <p className="text-destructive font-semibold">{data.error}</p>
               <p className="text-sm text-foreground/60 mt-2">
                 Please check the URL and try again.
@@ -120,23 +119,9 @@ function PreviewContent() {
           ) : (
             <>
               {/* Social Previews Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+              <div className="flex flex-wrap justify-center gap-8 mb-16">
                 <SocialPreview
                   platform="facebook"
-                  title={title}
-                  description={description}
-                  image={image}
-                  url={url}
-                />
-                <SocialPreview
-                  platform="twitter"
-                  title={title}
-                  description={description}
-                  image={image}
-                  url={url}
-                />
-                <SocialPreview
-                  platform="linkedin"
                   title={title}
                   description={description}
                   image={image}
@@ -150,7 +135,21 @@ function PreviewContent() {
                   url={url}
                 />
                 <SocialPreview
-                  platform="discord"
+                  platform="linkedin"
+                  title={title}
+                  description={description}
+                  image={image}
+                  url={url}
+                />
+                <SocialPreview
+                  platform="slack"
+                  title={title}
+                  description={description}
+                  image={image}
+                  url={url}
+                />
+                <SocialPreview
+                  platform="twitter"
                   title={title}
                   description={description}
                   image={image}
